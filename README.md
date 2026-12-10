@@ -4,6 +4,17 @@ Local, personalized **100% silent webcam lip-reading & real-time streaming** on 
 
 Built on **Auto-AVSR** (`LRS3_V_WER19.1`, 250M Conformer) with lightweight pure-PyTorch **LoRA personalization** (`rank=8`, 3.4 MB adapter, **0.35%** trainable parameters) trained on M1 GPU (`mps`) and live ~200 ms M1 GPU CTC streaming.
 
+## What This Repo Adds
+
+Building on top of **Auto-AVSR** and **Chaplin**, this experiment explores **per-speaker LoRA personalization** on an 8 GB Apple Silicon Mac (`lora.py`, `train_lora.py`, `sweep_lora.py`):
+
+- **M1 GPU (`mps`) LoRA training:** Pure-PyTorch `rank=8` LoRA adapters (~885K trainable parameters, 0.35% of the 250M backbone, 3.4 MB checkpoint).
+- **BatchNorm freezing for batch-size-1 stability:** Keeping all `BatchNorm1d/2d/3d` layers (including Conformer `ConvModule` layers) in `.eval()` mode during gradient accumulation prevented validation loss drift.
+- **Visual augmentation & early stopping:** Horizontal flip, mild brightness/contrast jitter, and short time masking with validation-loss checkpointing.
+- **CTC/LM decode alignment:** Matching decode `ctc_weight=0.3` to training (`0.3 * loss_ctc + 0.7 * loss_att`) with `lm_weight=0.2`.
+
+On held-out 100% silent-mouthing recordings, these additions reduced Word Error Rate from **`62.4%` → `21.5%`** on 9 complete unseen sentences (and **`96.7%` → `13.3%`** on the 3-sentence core set).
+
 ## Key Results (Held-Out 100% Silent Mouthing Eval)
 
 | Evaluation Set | Base Auto-AVSR (`ctc=0.3, lm=0.2`) | Personalized LoRA (`lora_sweep_r8.pt`) |
