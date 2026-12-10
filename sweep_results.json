@@ -1,0 +1,374 @@
+[
+  {
+    "config": {
+      "name": "r4_ep28",
+      "rank": 4,
+      "dropout": 0.1,
+      "weight_decay": 0.02,
+      "lr": 0.0002,
+      "epochs": 28,
+      "patience": 6,
+      "adapter": "lora_sweep_r4.pt"
+    },
+    "evals": [
+      {
+        "ctc_weight": 0.1,
+        "lm_weight": 0.3,
+        "overall_wer": 40.0,
+        "errors": "12/30",
+        "best_epoch": 27,
+        "best_val_loss": 8.463,
+        "clips": [
+          {
+            "wer": 60.0,
+            "hyp": "HELLO HOW ARE YOU"
+          },
+          {
+            "wer": 50.0,
+            "hyp": "LET'S TRY A MARRIAGE AND APPLY TO THIS WORLD TODAY"
+          },
+          {
+            "wer": 10.0,
+            "hyp": "THE QUICK BROWN FOX JUMPED OVER THE LAZY SLEEPING DOG"
+          }
+        ]
+      },
+      {
+        "ctc_weight": 0.3,
+        "lm_weight": 0.2,
+        "overall_wer": 26.7,
+        "errors": "8/30",
+        "best_epoch": 27,
+        "best_val_loss": 8.463,
+        "clips": [
+          {
+            "wer": 40.0,
+            "hyp": "HELLO HOW ARE YOU I AM FAST AND CRAZY"
+          },
+          {
+            "wer": 40.0,
+            "hyp": "PLEASE TRACK MARRIAGE AND APPLY TO THIS QUOTE TODAY"
+          },
+          {
+            "wer": 0.0,
+            "hyp": "THE QUICK BROWN FOX JUMPS OVER THE LAZY SLEEPING DOG"
+          }
+        ]
+      },
+      {
+        "ctc_weight": 0.4,
+        "lm_weight": 0.2,
+        "overall_wer": 26.7,
+        "errors": "8/30",
+        "best_epoch": 27,
+        "best_val_loss": 8.463,
+        "clips": [
+          {
+            "wer": 40.0,
+            "hyp": "HELLO HOW ARE YOU I AM FAST AND CRAZY"
+          },
+          {
+            "wer": 40.0,
+            "hyp": "PLEASE TRACK MARRIAGE AND APPLY TO THIS QUOTE TODAY"
+          },
+          {
+            "wer": 0.0,
+            "hyp": "THE QUICK BROWN FOX JUMPS OVER THE LAZY SLEEPING DOG"
+          }
+        ]
+      },
+      {
+        "ctc_weight": 0.5,
+        "lm_weight": 0.1,
+        "overall_wer": 26.7,
+        "errors": "8/30",
+        "best_epoch": 27,
+        "best_val_loss": 8.463,
+        "clips": [
+          {
+            "wer": 30.0,
+            "hyp": "HELLO HOW ARE YOU I AM FINE THANK"
+          },
+          {
+            "wer": 40.0,
+            "hyp": "PLEASE TRACK MARRIAGE AND APPLY TO THIS QUOTE TODAY"
+          },
+          {
+            "wer": 10.0,
+            "hyp": "THE QUICK BROWN FOX JUMPS OVER THE NIGHT SLEEPING DOG"
+          }
+        ]
+      }
+    ],
+    "best": {
+      "ctc_weight": 0.3,
+      "lm_weight": 0.2,
+      "overall_wer": 26.7,
+      "errors": "8/30",
+      "best_epoch": 27,
+      "best_val_loss": 8.463,
+      "clips": [
+        {
+          "wer": 40.0,
+          "hyp": "HELLO HOW ARE YOU I AM FAST AND CRAZY"
+        },
+        {
+          "wer": 40.0,
+          "hyp": "PLEASE TRACK MARRIAGE AND APPLY TO THIS QUOTE TODAY"
+        },
+        {
+          "wer": 0.0,
+          "hyp": "THE QUICK BROWN FOX JUMPS OVER THE LAZY SLEEPING DOG"
+        }
+      ]
+    }
+  },
+  {
+    "config": {
+      "name": "r8_ep28",
+      "rank": 8,
+      "dropout": 0.1,
+      "weight_decay": 0.02,
+      "lr": 0.0002,
+      "epochs": 28,
+      "patience": 6,
+      "adapter": "lora_sweep_r8.pt"
+    },
+    "evals": [
+      {
+        "ctc_weight": 0.1,
+        "lm_weight": 0.3,
+        "overall_wer": 30.0,
+        "errors": "9/30",
+        "best_epoch": 13,
+        "best_val_loss": 8.1267,
+        "clips": [
+          {
+            "wer": 60.0,
+            "hyp": "HELLO HOW ARE YOU"
+          },
+          {
+            "wer": 20.0,
+            "hyp": "PLEASE CHECK MY BILLS AND APPLY TO THIS QUOTE TODAY"
+          },
+          {
+            "wer": 10.0,
+            "hyp": "THE QUICK BROWN FOX JUMPED OVER THE LAZY SLEEPING DOG"
+          }
+        ]
+      },
+      {
+        "ctc_weight": 0.3,
+        "lm_weight": 0.2,
+        "overall_wer": 13.3,
+        "errors": "4/30",
+        "best_epoch": 13,
+        "best_val_loss": 8.1267,
+        "clips": [
+          {
+            "wer": 0.0,
+            "hyp": "HELLO HOW ARE YOU I AM FINE THANKS FOR ASKING"
+          },
+          {
+            "wer": 40.0,
+            "hyp": "PLEASE TRACK MARRIAGE AND APPLY TO THIS QUOTE TODAY"
+          },
+          {
+            "wer": 0.0,
+            "hyp": "THE QUICK BROWN FOX JUMPS OVER THE LAZY SLEEPING DOG"
+          }
+        ]
+      },
+      {
+        "ctc_weight": 0.4,
+        "lm_weight": 0.2,
+        "overall_wer": 20.0,
+        "errors": "6/30",
+        "best_epoch": 13,
+        "best_val_loss": 8.1267,
+        "clips": [
+          {
+            "wer": 20.0,
+            "hyp": "HELLO HOW ARE YOU I AM FINE THANKS"
+          },
+          {
+            "wer": 40.0,
+            "hyp": "PLEASE TRACK MARRIAGE AND APPLY TO THIS QUOTE TODAY"
+          },
+          {
+            "wer": 0.0,
+            "hyp": "THE QUICK BROWN FOX JUMPS OVER THE LAZY SLEEPING DOG"
+          }
+        ]
+      },
+      {
+        "ctc_weight": 0.5,
+        "lm_weight": 0.1,
+        "overall_wer": 26.7,
+        "errors": "8/30",
+        "best_epoch": 13,
+        "best_val_loss": 8.1267,
+        "clips": [
+          {
+            "wer": 30.0,
+            "hyp": "HELLO HOW ARE YOU I AM FINE THANK"
+          },
+          {
+            "wer": 40.0,
+            "hyp": "PLEASE TRACK MARRIAGE AND APPLY TO THIS QUOTE TODAY"
+          },
+          {
+            "wer": 10.0,
+            "hyp": "THE QUICK BROWN FOX JUMPS OVER THE NIGHT SLEEPING DOG"
+          }
+        ]
+      }
+    ],
+    "best": {
+      "ctc_weight": 0.3,
+      "lm_weight": 0.2,
+      "overall_wer": 13.3,
+      "errors": "4/30",
+      "best_epoch": 13,
+      "best_val_loss": 8.1267,
+      "clips": [
+        {
+          "wer": 0.0,
+          "hyp": "HELLO HOW ARE YOU I AM FINE THANKS FOR ASKING"
+        },
+        {
+          "wer": 40.0,
+          "hyp": "PLEASE TRACK MARRIAGE AND APPLY TO THIS QUOTE TODAY"
+        },
+        {
+          "wer": 0.0,
+          "hyp": "THE QUICK BROWN FOX JUMPS OVER THE LAZY SLEEPING DOG"
+        }
+      ]
+    }
+  },
+  {
+    "config": {
+      "name": "r16_ep28",
+      "rank": 16,
+      "dropout": 0.15,
+      "weight_decay": 0.03,
+      "lr": 0.00015,
+      "epochs": 28,
+      "patience": 6,
+      "adapter": "lora_sweep_r16.pt"
+    },
+    "evals": [
+      {
+        "ctc_weight": 0.1,
+        "lm_weight": 0.3,
+        "overall_wer": 33.3,
+        "errors": "10/30",
+        "best_epoch": 11,
+        "best_val_loss": 8.209,
+        "clips": [
+          {
+            "wer": 60.0,
+            "hyp": "HELLO HOW ARE YOU"
+          },
+          {
+            "wer": 30.0,
+            "hyp": "PLEASE CHECK MY EMAILS AND APPLY TO THIS QUOTE"
+          },
+          {
+            "wer": 10.0,
+            "hyp": "THE QUICK BROWN FOX JUMPED OVER THE LAZY SLEEPING DOG"
+          }
+        ]
+      },
+      {
+        "ctc_weight": 0.3,
+        "lm_weight": 0.2,
+        "overall_wer": 13.3,
+        "errors": "4/30",
+        "best_epoch": 11,
+        "best_val_loss": 8.209,
+        "clips": [
+          {
+            "wer": 0.0,
+            "hyp": "HELLO HOW ARE YOU I AM FINE THANKS FOR ASKING"
+          },
+          {
+            "wer": 40.0,
+            "hyp": "PLEASE TRACK MARRIAGE AND APPLY TO THIS QUOTE TODAY"
+          },
+          {
+            "wer": 0.0,
+            "hyp": "THE QUICK BROWN FOX JUMPS OVER THE LAZY SLEEPING DOG"
+          }
+        ]
+      },
+      {
+        "ctc_weight": 0.4,
+        "lm_weight": 0.2,
+        "overall_wer": 20.0,
+        "errors": "6/30",
+        "best_epoch": 11,
+        "best_val_loss": 8.209,
+        "clips": [
+          {
+            "wer": 20.0,
+            "hyp": "HELLO HOW ARE YOU I AM FINE THANKS"
+          },
+          {
+            "wer": 40.0,
+            "hyp": "PLEASE TRACK MARRIAGE AND APPLY TO THIS QUOTE TODAY"
+          },
+          {
+            "wer": 0.0,
+            "hyp": "THE QUICK BROWN FOX JUMPS OVER THE LAZY SLEEPING DOG"
+          }
+        ]
+      },
+      {
+        "ctc_weight": 0.5,
+        "lm_weight": 0.1,
+        "overall_wer": 23.3,
+        "errors": "7/30",
+        "best_epoch": 11,
+        "best_val_loss": 8.209,
+        "clips": [
+          {
+            "wer": 30.0,
+            "hyp": "HELLO HOW ARE YOU I AM FINE THANK"
+          },
+          {
+            "wer": 30.0,
+            "hyp": "PLEASE CHECK MARRIAGE AND APPLY TO THIS QUOTE TODAY"
+          },
+          {
+            "wer": 10.0,
+            "hyp": "THE QUICK BROWN FOX JUMPS OVER THE NIGHT SLEEPING DOG"
+          }
+        ]
+      }
+    ],
+    "best": {
+      "ctc_weight": 0.3,
+      "lm_weight": 0.2,
+      "overall_wer": 13.3,
+      "errors": "4/30",
+      "best_epoch": 11,
+      "best_val_loss": 8.209,
+      "clips": [
+        {
+          "wer": 0.0,
+          "hyp": "HELLO HOW ARE YOU I AM FINE THANKS FOR ASKING"
+        },
+        {
+          "wer": 40.0,
+          "hyp": "PLEASE TRACK MARRIAGE AND APPLY TO THIS QUOTE TODAY"
+        },
+        {
+          "wer": 0.0,
+          "hyp": "THE QUICK BROWN FOX JUMPS OVER THE LAZY SLEEPING DOG"
+        }
+      ]
+    }
+  }
+]

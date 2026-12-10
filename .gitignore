@@ -31,3 +31,15 @@ build/
 *.egg-info/
 benchmarks/**
 *.mp4
+*.mov
+*.wav
+*.m4a
+*.aiff
+eval_clips/
+train_clips/
+train_clips_combined/
+auto_clips/
+configs/tmp_*.ini
+*.pth
+*.pt
+!lora_sweep_r8.pt

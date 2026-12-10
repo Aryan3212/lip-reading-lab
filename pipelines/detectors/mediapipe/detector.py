@@ -12,6 +12,20 @@ import cv2
 import numpy as np
 
 
+def _read_video_rgb(filename):
+    cap = cv2.VideoCapture(filename)
+    frames = []
+    while True:
+        ok, frame = cap.read()
+        if not ok:
+            break
+        frames.append(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
+    cap.release()
+    if not frames:
+        raise RuntimeError(f"No video frames could be read from {filename}")
+    return np.stack(frames, axis=0)
+
+
 class LandmarksDetector:
     def __init__(self):
         self.mp_face_detection = mp.solutions.face_detection
@@ -19,7 +33,7 @@ class LandmarksDetector:
         self.full_range_detector = self.mp_face_detection.FaceDetection(min_detection_confidence=0.5, model_selection=1)
 
     def __call__(self, filename):
-        video_frames = torchvision.io.read_video(filename, pts_unit='sec')[0].numpy()
+        video_frames = _read_video_rgb(filename)
         landmarks = self.detect(video_frames, self.full_range_detector)
         if all(element is None for element in landmarks):
             landmarks = self.detect(video_frames, self.short_range_detector)

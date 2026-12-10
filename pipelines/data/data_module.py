@@ -58,7 +58,20 @@ class AVSRDataLoader:
 
 
     def load_video(self, data_filename):
-        return torchvision.io.read_video(data_filename, pts_unit='sec')[0].numpy()
+        import cv2
+        import numpy as np
+
+        cap = cv2.VideoCapture(data_filename)
+        frames = []
+        while True:
+            ok, frame = cap.read()
+            if not ok:
+                break
+            frames.append(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
+        cap.release()
+        if not frames:
+            raise RuntimeError(f"No video frames could be read from {data_filename}")
+        return np.stack(frames, axis=0)
 
 
     def audio_process(self, waveform, sample_rate, target_sample_rate=16000):

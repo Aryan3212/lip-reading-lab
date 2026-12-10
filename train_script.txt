@@ -1,0 +1,29 @@
+# Silent Lip-Reading Calibration / Training Script (25 Sentences)
+# Disjoint from eval_script.txt. Covers all 14 English viseme groups,
+# consonant clusters, and realistic laptop-typing / messaging vocabulary.
+
+1. Good morning everyone, let's get started with our plan today.
+2. Can you hear me clearly or should I type this message?
+3. I am testing a silent lip reading model on my laptop.
+4. Please open the file and review the latest notes carefully.
+5. We need to fix a small bug before shipping the update.
+6. Thank you so much for your time and helpful feedback.
+7. Let me know what time works best for a quick call.
+8. Five bright purple balloons floated above the quiet village park.
+9. She chose three fresh apples and two warm loaves of bread.
+10. Write a short summary of the main points from this paper.
+11. My webcam tracks lip movement without recording any background sound.
+12. They watched the smooth waves crash along the rocky shore.
+13. Could you share the GitHub repository link in the chat?
+14. This experiment measures how well personal adaptation improves accuracy.
+15. Both teams agreed to move the deadline to next Friday.
+16. Where did you put the black charger and the silver cable?
+17. I think we should keep the design simple, fast, and local.
+18. Judge whether the model handles tricky words and soft endings.
+19. Pack my box with five dozen liquor jugs right now.
+20. Every morning he drinks hot coffee while reading technical blogs.
+21. Just send over the draft whenever you finish editing those lines.
+22. The bright blue light made the camera much sharper and clearer.
+23. Sometimes people whisper or mouth words quietly in a library.
+24. Let's run the benchmark again and compare the error rates.
+25. Thanks again, talk to you soon, and have a great evening.

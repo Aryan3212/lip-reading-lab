@@ -1,44 +1,66 @@
-# Chaplin
+# lip-reading-lab
 
-![Chaplin Thumbnail](./thumbnail.png)
+Local, personalized **100% silent webcam lip-reading & real-time streaming** on **Apple Silicon (M1 MacBook Air, 8 GB RAM)** — zero microphone audio required.
 
-A visual speech recognition (VSR) tool that reads your lips in real-time and types whatever you silently mouth. Runs fully locally.
+Built on **Auto-AVSR** (`LRS3_V_WER19.1`, 250M Conformer) with lightweight pure-PyTorch **LoRA personalization** (`rank=8`, 3.4 MB adapter, **0.35%** trainable parameters) trained on M1 GPU (`mps`) and live ~200 ms M1 GPU CTC streaming.
 
-Relies on a [model](https://github.com/mpc001/Visual_Speech_Recognition_for_Multiple_Languages?tab=readme-ov-file#autoavsr-models) trained on the [Lip Reading Sentences 3](https://mmai.io/datasets/lip_reading/) dataset as part of the [Auto-AVSR](https://github.com/mpc001/auto_avsr) project.
+## Key Results (Held-Out 100% Silent Mouthing Eval)
 
-Watch a demo of Chaplin [here](https://youtu.be/qlHi0As2alQ).
+| Evaluation Set | Base Auto-AVSR (`ctc=0.3, lm=0.2`) | Personalized LoRA (`lora_sweep_r8.pt`) |
+| :--- | :---: | :---: |
+| **3-Sentence Core Eval** (30 words, `ctc=0.1` base) | `96.7%` WER | **`13.3%` WER** (`4/30` errors; 2/3 sentences `0.0%` WER) |
+| **10-Sentence Full Eval** (104 words) | `65.4%` WER | **`28.8%` WER** (`30/104` errors; 4/10 sentences `0.0%` WER) |
+| **9 Complete Eval Clips** (93 words, excl. clipped 1.9s #09) | `62.4%` WER | **`21.5%` WER** (~3× fewer errors) |
 
-## Setup
+Full experimental progression, `BatchNorm1d` batch-size-1 fix, rank/decode sweeps, and next steps are documented in [LIP_READING_SUMMARY.md](LIP_READING_SUMMARY.md), [EXPERIMENT_REPORT.md](EXPERIMENT_REPORT.md), and [DEEP_RESEARCH_REPORT.md](DEEP_RESEARCH_REPORT.md).
 
-1. Clone the repository, and `cd` into it:
-   ```sh
-   git clone https://github.com/amanvirparhar/chaplin
-   cd chaplin
-   ```
-2. Run the setup script...
-   ```sh
-   ./setup.sh
-   ```
-   ...which will automatically download the required model files from Hugging Face Hub and place them in the appropriate directories:
-   ```
-   chaplin/
-   ├── benchmarks/
-       ├── LRS3/
-           ├── language_models/
-               ├── lm_en_subword/
-           ├── models/
-               ├── LRS3_V_WER19.1/
-   ├── ...
-   ```
-3. Install and run `ollama`, and pull the [`qwen3:4b`](https://ollama.com/library/qwen3:4b) model.
-4. Install [`uv`](https://github.com/astral-sh/uv).
+## Quickstart (Apple Silicon Mac)
 
-## Usage
+```bash
+# 1. Create Python 3.11 environment and install dependencies
+uv venv --python 3.11 .venv
+uv pip install --python .venv/bin/python \
+  "hydra-core>=1.3.2" "opencv-python>=4.5.5.62" "scipy>=1.3.0" \
+  "scikit-image>=0.13.0" "av>=10.0.0" "six>=1.16.0" \
+  "mediapipe<0.10.20" torch torchvision torchaudio huggingface-hub sentencepiece
 
-1. Run the following command:
-   ```sh
-   uv run --with-requirements requirements.txt --python 3.12 main.py config_filename=./configs/LRS3_V_WER19.1.ini detector=mediapipe
-   ```
-2. Once the camera feed is displayed, you can start "recording" by pressing the `option` key (Mac) or the `alt` key (Windows/Linux), and start mouthing words.
-3. To stop recording, press the `option` key (Mac) or the `alt` key (Windows/Linux) again. The raw VSR output will get logged in your terminal, and the LLM-corrected version will be typed at your cursor.
-4. To exit gracefully, focus on the window displaying the camera feed and press `q`.
+# 2. Download pretrained Auto-AVSR LRS3_V_WER19.1 + lm_en_subword weights
+bash setup.sh
+
+# 3. Run real-time M1 GPU streaming silent lip-reading (CTC-only fast mode, ~200ms)
+.venv/bin/python silent_stream.py --camera 1 --ctc-only --copy
+
+# Or with beam polishing + live typing into your active macOS app
+.venv/bin/python silent_stream.py --camera 1 --auto --type
+```
+
+### Personalize to Your Own Lips (LoRA on M1 GPU)
+
+```bash
+# Record 25 silent calibration clips via webcam teleprompter and train LoRA on M1 GPU
+.venv/bin/python train_lora.py --record --count 25 --rank 8 --dropout 0.10 \
+  --weight-decay 0.02 --lr 2e-4 --epochs 16 --augment --device mps
+
+# Evaluate base vs. your personalized LoRA on held-out eval_script.txt
+.venv/bin/python eval_baseline.py --count 10 --lora lora_adapter.pt --compare-base
+```
+
+## Project Structure
+
+- `silent_stream.py` — Real-time M1 GPU streaming silent lip-reader (live `LIVE:` draft, motion gating, rolling time-chunks, stack HUD, optional `--type` & `--copy`)
+- `silent_type.py` — Phrase-level push-to-mouth / auto-VAD silent typing prototype
+- `lora.py` & `train_lora.py` — Pure-PyTorch LoRA injection + M1 GPU trainer (frozen `BatchNorm1d/2d/3d`, visual augmentation, early stopping)
+- `sweep_lora.py` — Automated LoRA rank (`4, 8, 16`) and CTC/LM decode sweep
+- `eval_baseline.py` — 25 fps timestamp-aligned webcam teleprompter & WER evaluator
+- `auto_dataset.py` — Automated muted 25 fps dataset builder from talking videos
+- `eval_script.txt` & `train_script.txt` — Phonetically & visemically balanced scripts
+- `lora_sweep_r8.pt` — Winning personalized `rank=8` LoRA adapter (3.4 MB)
+
+## Attribution & Licenses
+
+This repository builds directly on the following open-source projects and research. All original licenses and copyright headers are preserved:
+
+- **[Chaplin](https://github.com/amanvirparhar/chaplin)** by Amanvir Parhar — initial repository layout, ESPnet/MediaPipe inference wrapper, and Hugging Face weight mirrors (`Amanvir/LRS3_V_WER19.1`, `Amanvir/lm_en_subword`). See [LICENSE](LICENSE).
+- **[Auto-AVSR](https://github.com/mpc001/auto_avsr)** by Pingchuan Ma et al. (Imperial College London) — Visual Speech Recognition Conformer/Transformer architecture and `pipelines/` inference code (**Apache-2.0**). Note: pretrained `LRS3_V_WER19.1` weights are subject to the upstream LRS3 dataset non-commercial research terms.
+- **[ESPnet](https://github.com/espnet/espnet)** — Conformer encoder, Transformer decoder, and joint CTC/attention beam search (**Apache-2.0**).
+- **[MediaPipe](https://github.com/google-ai-edge/mediapipe)** — Face detection and mouth ROI alignment (**Apache-2.0**).

@@ -1,0 +1,14 @@
+# Silent Lip-Reading Eval Script (10 Held-Out Sentences)
+# Covers all 14 English viseme groups, all ~44 phonemes, and realistic laptop-writing phrases.
+# Keep these 10 sentences HELD OUT for evaluation (do not train on them) so we measure true WER/CER gains.
+
+1. Hello, how are you? I am fine, thanks for asking.
+2. Please check my resume and apply to this role today.
+3. The quick brown fox jumps over the lazy sleeping dog.
+4. She bought five fresh peaches and a jar of warm jam.
+5. Push the new code changes before our Thursday meeting starts.
+6. Think carefully about whether this feature solves the main problem.
+7. My laptop camera works quietly without using any microphone audio.
+8. Both brothers chose the blue shoes near the tall wooden door.
+9. Can you send me the link to that short video clip?
+10. I would be happy to talk with you guys next week.
