@@ -42,4 +42,6 @@ auto_clips/
 configs/tmp_*.ini
 *.pth
 *.pt
+*.zip
 !lora_sweep_r8.pt
+!lora_speed_r8.pt

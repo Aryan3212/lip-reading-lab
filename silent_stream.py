@@ -111,7 +111,7 @@ def trim_to_active_motion(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Real-time streaming silent lip-reading (M1 GPU)")
-    parser.add_argument("--lora", type=Path, default=Path("lora_sweep_r8.pt"))
+    parser.add_argument("--lora", type=Path, default=Path("lora_speed_r8.pt"))
     parser.add_argument("--rank", type=int, default=8)
     parser.add_argument("--ctc-weight", type=float, default=0.3)
     parser.add_argument("--lm-weight", type=float, default=0.2)
@@ -120,6 +120,11 @@ def main() -> None:
         "--ctc-only",
         action="store_true",
         help="Commit directly from fast M1 GPU CTC greedy (~0.2s, skips CPU beam polishing)",
+    )
+    parser.add_argument(
+        "--llm",
+        action="store_true",
+        help="Run local MLX Qwen2.5-3B-4bit viseme polish on committed text",
     )
     parser.add_argument("--stream-interval", type=float, default=0.35, help="Seconds between live draft updates")
     parser.add_argument(
@@ -160,6 +165,12 @@ def main() -> None:
     beam_search.to("cpu").eval()
 
     tracker = LiveMouthTracker(pipeline)
+    polisher = None
+    if args.llm:
+        from llm_polish import MlxLipPolisher
+
+        print("Loading local MLX LLM polisher (Qwen2.5-3B-Instruct-4bit)...")
+        polisher = MlxLipPolisher()
     gpu_lock = threading.Lock()
     beam_lock = threading.Lock()
     print(f"Ready in {time.perf_counter() - t0:.1f}s! (Live encoder device: {mps_dev})")
@@ -258,6 +269,10 @@ def main() -> None:
                         final_txt = draft_txt
                     else:
                         final_txt = beam_txt
+                if polisher is not None and final_txt:
+                    polished, _ = polisher.polish([final_txt])
+                    if polished:
+                        final_txt = polished
             except Exception as exc:
                 final_txt = ""
                 print(f"[commit error] {exc}")

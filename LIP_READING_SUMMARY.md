@@ -53,6 +53,17 @@
 | **All 10** | **104 words total** | **65.4%** (`68/104`) | **28.8%** (`30/104`) | **−36.6 pts WER (>2.2× fewer errors)** |
 | **9 complete*** | **93 words (excl. clipped 1.9s #09)** | **62.4%** (`58/93`) | **21.5%** (`20/93`) | **−40.9 pts WER (~3× fewer errors; 4/9 at 0.0% WER!)** |
 
+## 3c. Post-GitHub Experiments (MLX LLM Polish & Speed Perturbation)
+
+| Experiment / Pipeline | All 10 WER | 9 Complete WER | Sentences at `0.0%` WER | Key Gain |
+| :--- | :---: | :---: | :---: | :--- |
+| `lora_sweep_r8.pt` — `ctc` (200 ms M1 GPU) | 45.2% | 39.8% | 0/10 | Baseline live streaming CTC |
+| `lora_sweep_r8.pt` — `ctc + Qwen2.5-3B` (MLX) | 42.3% | 36.6% | 1/10 | Fixed #10 (`0%`) and #03 (`30% → 10%`) |
+| `lora_sweep_r8.pt` — `beam1` (`beam=12`) | 27.9% | 20.4% | 3/10 | Clean standalone LoRA |
+| `lora_sweep_r8.pt` — `beam5 + Qwen2.5-3B` (MLX) ⭐ | **25.0%** | **17.2%** | 4/10 | **Best overall WER** (`16/93` errors); fixed #04 to `0.0%` |
+| **`lora_speed_r8.pt`** (`0.85×–1.15×` speed aug) — `ctc` | **41.3%** | **35.5%** | **1/10** | **−4.3 pts on raw 200 ms live CTC!** (#10 hit `0.0%` on raw CTC) |
+| **`lora_speed_r8.pt`** (`0.85×–1.15×` speed aug) — `beam1` ⭐ | **26.0%** | **18.3%** | **5/10** | **Best standalone visual model (no LLM)!** 5/9 complete clips at `0.0%` (#01, #04, #06, #07, #10); #05 jumped `60% → 20%`! |
+
 ---
 
 ## 4. What Else Can Lower WER (Beyond More Data & More Epochs)

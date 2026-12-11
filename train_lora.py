@@ -44,9 +44,15 @@ def encode_text(text: str, sp: spm.SentencePieceProcessor, token_to_id: dict[str
     return ids
 
 
-def augment_video(video_tensor: torch.Tensor) -> torch.Tensor:
-    """Lightweight VSR visual augmentation (horizontal flip, brightness jitter, time mask)."""
+def augment_video(video_tensor: torch.Tensor, speed_perturb: bool = False) -> torch.Tensor:
+    """Lightweight VSR visual augmentation (speed perturb, horizontal flip, brightness jitter, time mask)."""
     v = video_tensor.clone()
+    # 0. Optional temporal speed perturbation (0.85x - 1.15x) to bridge voiced vs silent pacing
+    if speed_perturb and v.shape[1] >= 16 and random.random() < 0.7:
+        rate = random.uniform(0.85, 1.15)
+        new_t = max(12, int(round(v.shape[1] / rate)))
+        idxs = torch.linspace(0, v.shape[1] - 1, new_t).round().long()
+        v = torch.index_select(v, dim=1, index=idxs)
     # 1. Random horizontal flip (50% - lips are left-right symmetric)
     if random.random() < 0.5:
         v = torch.flip(v, dims=[-1])
@@ -181,6 +187,7 @@ def main() -> None:
     parser.add_argument("--device", type=str, default="mps", help="Training device: mps (M1 GPU) or cpu")
     parser.add_argument("--camera", type=int, default=None)
     parser.add_argument("--augment", action="store_true", help="Enable visual data augmentation during training")
+    parser.add_argument("--speed-perturb", action="store_true", help="Enable 0.85x-1.15x temporal speed perturbation")
     parser.add_argument("--silent-repeat", type=int, default=2, help="Upweight silent_webcam clips by this factor")
     parser.add_argument("--encoder-only", action="store_true", help="Inject LoRA only into visual Conformer encoder (freeze decoder)")
     parser.add_argument("--eval-only", action="store_true", help="Skip training and evaluate saved adapter")
@@ -292,7 +299,7 @@ def main() -> None:
         optimizer.zero_grad(set_to_none=True)
         epoch_loss = 0.0
         for step, (vid, tids, _, _) in enumerate(train_pool, start=1):
-            v_in = augment_video(vid) if args.augment else vid
+            v_in = augment_video(vid, speed_perturb=args.speed_perturb) if args.augment else vid
             loss = compute_avsr_loss(e2e, v_in, tids, device=device) / args.grad_accum
             loss.backward()
             epoch_loss += float(loss.item()) * args.grad_accum
